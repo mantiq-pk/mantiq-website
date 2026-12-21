@@ -1,0 +1,43 @@
+# Import inside the existing almantiqhub.com, www.almantiqhub.com site block.
+route {
+	@company_admin_alias {
+		host www.almantiqhub.com
+		path /admin /admin/ /admin/login /admin/login/
+	}
+	redir @company_admin_alias https://almantiqhub.com{uri} 308
+
+	@company_admin_login {
+		host almantiqhub.com
+		path /admin/login /admin/login/
+	}
+	handle @company_admin_login {
+		rewrite * /api/company-admin/login-page
+		reverse_proxy slotify-app:3000
+	}
+
+	@company_admin_api {
+		host almantiqhub.com
+		path /api/company-admin/begin /api/company-admin/complete /api/company-admin/login /api/company-admin/google /api/company-admin/logout /api/company-admin/signed-out
+	}
+	handle @company_admin_api {
+		reverse_proxy slotify-app:3000
+	}
+
+	@company_admin {
+		host almantiqhub.com
+		path /admin /admin/
+	}
+	handle @company_admin {
+		header Cache-Control "private, no-store"
+		header X-Robots-Tag "noindex, nofollow"
+		header Referrer-Policy "same-origin"
+		header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+
+		forward_auth slotify-app:3000 {
+			uri /api/company-admin/authorize
+		}
+		rewrite * /index.html
+		root * /etc/caddy/almantiq/company-admin
+		file_server
+	}
+}

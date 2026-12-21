@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>AL MANTIQ · Company Admin</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f3;
+    --ink: #102019;
+    --ink-muted: #52675d;
+    --border: #dfe7e2;
+    --border-strong: #c8d6ce;
+    --brand: #14533c;
+    --brand-hover: #0f422f;
+    --brand-soft: #e8f3ee;
+    --brand-ink: #124834;
+    --shadow-sm: 0 1px 2px rgba(16, 32, 25, 0.04);
+    --shadow-md: 0 8px 24px -12px rgba(16, 32, 25, 0.12), 0 2px 6px -2px rgba(16, 32, 25, 0.05);
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    background:
+      radial-gradient(60rem 30rem at 10% -10%, rgba(20, 83, 60, 0.06), transparent 60%),
+      radial-gradient(50rem 26rem at 95% 0%, rgba(20, 83, 60, 0.045), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.25rem);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    min-height: 4.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .env-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+    border: 1px solid rgba(20, 83, 60, 0.14);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+  .signout-btn {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.42rem 0.85rem;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .signout-btn:hover {
+    background: var(--surface-subtle);
+    border-color: #aebfb5;
+  }
+  main {
+    padding-block: clamp(2rem, 5vw, 3.75rem) 4rem;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-copy { max-width: 42rem; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand-ink);
+    margin-bottom: 0.55rem;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+  }
+  h1 {
+    font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-weight: 750;
+    margin: 0 0 0.6rem;
+  }
+  .hero p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2rem 0 1rem;
+  }
+  .section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .catalog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr));
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.4rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .icon-box svg { width: 18px; height: 18px; }
+  h2 {
+    font-size: 1.06rem;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.16rem 0.55rem;
+    white-space: nowrap;
+  }
+  .card p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--surface-subtle);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 560;
+    text-decoration: none;
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    background: var(--surface);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .btn:hover {
+    background: var(--surface-subtle);
+    border-color: #aebfb5;
+  }
+  .btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .btn.primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+  .btn svg { width: 13px; height: 13px; opacity: 0.85; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (max-width: 520px) {
+    .env-pill { display: none; }
+    .card { padding: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>AL MANTIQ</span>
+      <span class="env-pill">Internal Console</span>
+    </div>
+    <form action="/api/company-admin/logout" method="post">
+      <button class="signout-btn" type="submit">Sign out</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Production Directory</div>
+      <h1>Company admin</h1>
+      <p>Central launcher for AL MANTIQ products, live demo sites, and platform consoles. Manage tenants, team access, and invitations inside each product console.</p>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title">Products &amp; Demo Sites</h2>
+  </div>
+
+  <ul class="catalog" aria-label="Company applications">
+    <li class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <h2>ILMA</h2>
+          </div>
+          <span class="tag">Education</span>
+        </div>
+        <p>School, academy, and college organizations, institute onboarding, and staff access.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://ilma.live/admin">Platform console</a>
+        <a class="btn" href="https://demo.ilma.live">Demo site</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </span>
+            <h2>Slotify · Salons</h2>
+          </div>
+          <span class="tag">Salons</span>
+        </div>
+        <p>Salon onboarding, appointments, stylists, stock, POS, payroll, and online booking.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+        <a class="btn" href="https://demo.slotify.almantiqhub.com">Demo site</a>
+        <a class="btn" href="https://mantiq-test.slotify.almantiqhub.com">Test site</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M9 12h6"/></svg>
+            </span>
+            <h2>Slotify · Gyms</h2>
+          </div>
+          <span class="tag">Fitness</span>
+        </div>
+        <p>Gym memberships, renewals, classes, waitlists, front-desk check-ins, and PT packs.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+        <a class="btn" href="https://demo-gym.slotify.almantiqhub.com">Demo site</a>
+        <a class="btn" href="https://test-gym.slotify.almantiqhub.com">Test site</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 2.38 8.35 6.65 10.73 10.73"/><path d="M19.07 4.93c-4.08 2.38-8.35 6.65-10.73 10.73"/></svg>
+            </span>
+            <h2>Slotify · Sports clubs</h2>
+          </div>
+          <span class="tag">Sports</span>
+        </div>
+        <p>Court schedules, peak &amp; floodlight pricing, reservations, coaching, and club billing.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+        <a class="btn" href="https://demo-sports.slotify.almantiqhub.com">Demo site</a>
+        <a class="btn" href="https://test-sports.slotify.almantiqhub.com">Test site</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h2>AL MANTIQ Partners</h2>
+          </div>
+          <span class="tag">Growth</span>
+        </div>
+        <p>Partner enrollment, referral tracking, commissions, and partner portal operations.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://ilma.live/admin/partners">Partner console</a>
+        <a class="btn" href="https://partners.almantiqhub.com">Partner site</a>
+      </div>
+    </li>
+  </ul>
+
+  <footer>
+    <span>AL MANTIQ · Private platform directory</span>
+    <span>Protected by platform administrator session</span>
+  </footer>
+</main>
+</body>
+</html>
