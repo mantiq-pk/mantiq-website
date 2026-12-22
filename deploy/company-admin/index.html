@@ -168,6 +168,7 @@
     margin: 0;
     padding: 0;
     display: grid;
+    align-items: start;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr));
   }
@@ -270,6 +271,86 @@
     border-color: var(--brand-hover);
   }
   .btn svg { width: 13px; height: 13px; opacity: 0.85; }
+  .venue-menus {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+  .venue-menu {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    overflow: hidden;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .venue-menu[open] {
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+  .venue-menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.58rem 0.78rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+    user-select: none;
+  }
+  .venue-menu summary::-webkit-details-marker { display: none; }
+  .venue-menu summary:hover { background: rgba(20, 83, 60, 0.04); }
+  .venue-summary-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .venue-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .venue-icon svg { width: 13px; height: 13px; }
+  .venue-summary-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+  .venue-chevron {
+    width: 15px;
+    height: 15px;
+    color: var(--ink-muted);
+    transition: transform 160ms ease;
+  }
+  .venue-menu[open] .venue-chevron { transform: rotate(180deg); }
+  .venue-body {
+    padding: 0.25rem 0.78rem 0.78rem;
+    border-top: 1px solid var(--surface-subtle);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .venue-body p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .venue-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .venue-links .btn {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.78rem;
+  }
   footer {
     margin-top: 3rem;
     padding-top: 1.25rem;
@@ -343,58 +424,129 @@
         <div class="card-top">
           <div class="card-title-row">
             <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
             </span>
-            <h2>Slotify · Salons</h2>
+            <h2>Slotify</h2>
           </div>
-          <span class="tag">Salons</span>
+          <span class="tag">Venues</span>
         </div>
-        <p>Salon onboarding, appointments, stylists, stock, POS, payroll, and online booking.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
-        <a class="btn" href="https://demo.slotify.almantiqhub.com">Demo site</a>
-        <a class="btn" href="https://mantiq-test.slotify.almantiqhub.com">Test site</a>
-      </div>
-    </li>
+        <p>Multi-venue booking, memberships, POS, staff scheduling, and platform operations across every venue type.</p>
 
-    <li class="card">
-      <div>
-        <div class="card-top">
-          <div class="card-title-row">
-            <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M9 12h6"/></svg>
-            </span>
-            <h2>Slotify · Gyms</h2>
-          </div>
-          <span class="tag">Fitness</span>
-        </div>
-        <p>Gym memberships, renewals, classes, waitlists, front-desk check-ins, and PT packs.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
-        <a class="btn" href="https://demo-gym.slotify.almantiqhub.com">Demo site</a>
-        <a class="btn" href="https://test-gym.slotify.almantiqhub.com">Test site</a>
-      </div>
-    </li>
+        <div class="venue-menus" aria-label="Slotify venue types">
+          <details class="venue-menu">
+            <summary>
+              <span class="venue-summary-left">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                </span>
+                <span>Salons &amp; Parlors</span>
+              </span>
+              <span class="venue-summary-right">
+                <span class="tag">Salons</span>
+                <svg class="venue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="venue-body">
+              <p>Salon onboarding, appointments, stylists, stock, POS, payroll, and online booking.</p>
+              <div class="venue-links">
+                <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+                <a class="btn" href="https://demo.slotify.almantiqhub.com">Demo site</a>
+                <a class="btn" href="https://mantiq-test.slotify.almantiqhub.com">Test site</a>
+              </div>
+            </div>
+          </details>
 
-    <li class="card">
-      <div>
-        <div class="card-top">
-          <div class="card-title-row">
-            <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 2.38 8.35 6.65 10.73 10.73"/><path d="M19.07 4.93c-4.08 2.38-8.35 6.65-10.73 10.73"/></svg>
-            </span>
-            <h2>Slotify · Sports clubs</h2>
-          </div>
-          <span class="tag">Sports</span>
+          <details class="venue-menu">
+            <summary>
+              <span class="venue-summary-left">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M9 12h6"/></svg>
+                </span>
+                <span>Gyms &amp; Fitness</span>
+              </span>
+              <span class="venue-summary-right">
+                <span class="tag">Fitness</span>
+                <svg class="venue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="venue-body">
+              <p>Gym memberships, renewals, classes, waitlists, front-desk check-ins, and PT packs.</p>
+              <div class="venue-links">
+                <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+                <a class="btn" href="https://demo-gym.slotify.almantiqhub.com">Demo site</a>
+                <a class="btn" href="https://test-gym.slotify.almantiqhub.com">Test site</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="venue-menu">
+            <summary>
+              <span class="venue-summary-left">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 2.38 8.35 6.65 10.73 10.73"/><path d="M19.07 4.93c-4.08 2.38-8.35 6.65-10.73 10.73"/></svg>
+                </span>
+                <span>Sports Clubs</span>
+              </span>
+              <span class="venue-summary-right">
+                <span class="tag">Sports</span>
+                <svg class="venue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="venue-body">
+              <p>Court schedules, peak &amp; floodlight pricing, reservations, coaching, and club billing.</p>
+              <div class="venue-links">
+                <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+                <a class="btn" href="https://demo-sports.slotify.almantiqhub.com">Demo site</a>
+                <a class="btn" href="https://test-sports.slotify.almantiqhub.com">Test site</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="venue-menu">
+            <summary>
+              <span class="venue-summary-left">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>Spas &amp; Wellness</span>
+              </span>
+              <span class="venue-summary-right">
+                <span class="tag">Wellness</span>
+                <svg class="venue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="venue-body">
+              <p>Massage, facials, body treatments, therapist schedules, treatment rooms, and spa packages.</p>
+              <div class="venue-links">
+                <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="venue-menu">
+            <summary>
+              <span class="venue-summary-left">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <span>Clinics &amp; Medical Practices</span>
+              </span>
+              <span class="venue-summary-right">
+                <span class="tag">Healthcare</span>
+                <svg class="venue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="venue-body">
+              <p>Patient appointments, reminders, practitioner and exam room scheduling, and prepaid packages.</p>
+              <div class="venue-links">
+                <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
+              </div>
+            </div>
+          </details>
         </div>
-        <p>Court schedules, peak &amp; floodlight pricing, reservations, coaching, and club billing.</p>
       </div>
       <div class="actions">
         <a class="btn primary" href="https://slotify.almantiqhub.com/admin">Platform console</a>
-        <a class="btn" href="https://demo-sports.slotify.almantiqhub.com">Demo site</a>
-        <a class="btn" href="https://test-sports.slotify.almantiqhub.com">Test site</a>
       </div>
     </li>
 
