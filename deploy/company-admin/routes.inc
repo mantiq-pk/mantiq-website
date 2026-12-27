@@ -1,5 +1,18 @@
 # Import inside the existing almantiqhub.com, www.almantiqhub.com site block.
 route {
+	# Leads CRM (mantiq-pk/leads) at almantiqhub.com/leads/. The app strips the prefix itself and has
+	# its own sign-in. assetlinks.json lets its Android app open these pages without a browser bar.
+	@leads_alias {
+		host www.almantiqhub.com
+		path /leads /leads/*
+	}
+	redir @leads_alias https://almantiqhub.com{uri} 308
+
+	@leads path /leads /leads/* /.well-known/assetlinks.json
+	handle @leads {
+		reverse_proxy leads-app:3050
+	}
+
 	@company_admin_alias {
 		host www.almantiqhub.com
 		path /admin /admin/ /admin/login /admin/login/
