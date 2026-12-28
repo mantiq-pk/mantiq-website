@@ -18,3 +18,14 @@ The private application catalog is served from the existing Caddy container. It 
 Company host browser endpoints are `/api/company-admin/begin`, `/complete`, `/logout`, and `/signed-out` under the same prefix. `/authorize` is used only as Caddy's upstream authorization check. The Slotify root-only `/api/company-admin/handoff` validates the authority of the originating platform session. Company cookies stay host-only, and removing the product platform administrator role or revoking the originating session cuts off company-console access.
 
 To roll back, remove the single import and reload Caddy. The public website reverse proxy then handles the address again. Existing product accounts and session cookies are preserved.
+
+## Installo
+
+The catalog opens `/installo/#admin`. Caddy checks the current company-admin
+session on every Installo request and forwards the verified email and name to
+Installo Pages. Business workspaces continue to use their own sign-ins.
+
+The Caddy route imports `company-admin/installo-proxy.inc`, kept outside git
+with owner-only permissions. It contains the header directive for
+`X-Installo-Proxy-Secret`. Set the matching `INSTALLO_COMPANY_PROXY_SECRET`
+in the Installo Pages project before validating and reloading Caddy.

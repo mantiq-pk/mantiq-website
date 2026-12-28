@@ -13,6 +13,44 @@ route {
 		reverse_proxy leads-app:3050
 	}
 
+	@installo_alias {
+		host www.almantiqhub.com
+		path /installo /installo/*
+	}
+	redir @installo_alias https://almantiqhub.com{uri} 308
+
+	@installo_open {
+		host almantiqhub.com
+		path /installo
+	}
+	redir @installo_open "/installo/#admin" 302
+
+	@installo_console {
+		host almantiqhub.com
+		path /installo/*
+	}
+	handle @installo_console {
+		route {
+			request_header -X-Company-Admin-Email
+			request_header -X-Company-Admin-Name
+			request_header -X-Installo-Proxy-Secret
+			forward_auth slotify-app:3000 {
+				uri /api/company-admin/authorize
+				copy_headers X-Company-Admin-Email X-Company-Admin-Name
+			}
+			header Cache-Control "private, no-store"
+			header X-Robots-Tag "noindex, nofollow"
+			uri strip_prefix /installo
+			reverse_proxy https://installo-f1x.pages.dev {
+				header_up Host installo-f1x.pages.dev
+				header_up -Cookie
+				header_up -Authorization
+				header_down -Set-Cookie
+				import /etc/caddy/almantiq/company-admin/installo-proxy.inc
+			}
+		}
+	}
+
 	@company_admin_alias {
 		host www.almantiqhub.com
 		path /admin /admin/ /admin/login /admin/login/
