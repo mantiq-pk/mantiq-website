@@ -18,3 +18,15 @@ The private application catalog is served from the existing Caddy container. It 
 Company host browser endpoints are `/api/company-admin/begin`, `/complete`, `/logout`, and `/signed-out` under the same prefix. `/authorize` is used only as Caddy's upstream authorization check. The Slotify root-only `/api/company-admin/handoff` validates the authority of the originating platform session. Company cookies stay host-only, and removing the product platform administrator role or revoking the originating session cuts off company-console access.
 
 To roll back, remove the single import and reload Caddy. The public website reverse proxy then handles the address again. Existing product accounts and session cookies are preserved.
+
+## eBar at `/ebar/`
+
+The catalog's eBar card opens `https://almantiqhub.com/ebar/`. Caddy checks the same company-admin session as `/admin`, then proxies to the eBar Cloudflare Pages project with the administrator's email and name from Slotify's authorize response. eBar creates a platform **Admin** account for an administrator on their first visit. Accounts created this way have no password and work only through this gate. Removing someone's platform administrator access blocks `/ebar/` immediately.
+
+eBar trusts these headers only with a shared secret. Keep it in `~/ilma/config/caddy/almantiq/company-admin/ebar-proxy.inc` on the host, readable only by its owner, never in git:
+
+```caddyfile
+header_up X-Ebar-Proxy-Secret "<secret>"
+```
+
+The same value is the `EBAR_PROXY_SECRET` secret of the `ebar-legal` Pages project. To rotate it, run `npx wrangler pages secret put EBAR_PROXY_SECRET --project-name ebar-legal` and redeploy eBar. Then update the file, validate and reload Caddy.
